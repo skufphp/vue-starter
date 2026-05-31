@@ -1,0 +1,50 @@
+# ==============================================================================
+# .dockerignore — исключения из контекста сборки Docker
+# ==============================================================================
+
+# Git
+.git
+.gitignore
+.gitattributes
+.github/
+
+# IDE
+.idea/
+.vscode/
+.editorconfig
+
+# Docker (не нужны внутри образа)
+docker-compose*.yml
+Makefile
+.dockerignore
+
+# Документация
+docs/
+*.md
+LICENSE
+
+# Переменные окружения (секреты!)
+.env
+.env.*
+!.env.example
+
+# Node.js (зависимости устанавливаются внутри образа)
+node_modules/
+
+# Результат сборки Vite (пересобирается внутри образа)
+dist/
+
+# Артефакты тестов (Vitest) и TypeScript
+coverage/
+.vitest/
+*.tsbuildinfo
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+services:
+  # Node.js + Vite dev-сервер с Hot Module Replacement (HMR)
+  vue-node-spa:
+    build:
+      context: .
+      dockerfile: docker/node.Dockerfile
+      target: development
+    image: vue-node-spa:dev
+    pull_policy: never
+    container_name: vue-node-spa
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      # Прокидываем исходники внутрь контейнера — изменения видны мгновенно
+      - .:/app
+      # Именованный volume для node_modules, чтобы папка с хоста
+      # (пустая или собранная под другую ОС) не перетёрла контейнерную
+      - node_modules:/app/node_modules
+    environment:
+      # Нужно для стабильной работы HMR в Docker (особенно Windows/macOS)
+      - CHOKIDAR_USEPOLLING=true
+    command: >
+      sh -lc '
+        # Установка зависимостей, если они отсутствуют
+        if [ -f package-lock.json ]; then
+          npm ci;
+        else
+          npm install;
+        fi;
+
+        # Запуск Vite в режиме разработки
+        npm run dev -- --host 0.0.0.0 --port 5173
+      '
+    ports:
+      - "${VITE_PORT:-5173}:5173"
+    networks:
+      - vue-spa-network
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:5173/ > /dev/null 2>&1 || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  node_modules:
+
+networks:
+  vue-spa-network:
+    driver: bridge

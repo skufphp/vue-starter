@@ -1,0 +1,101 @@
+# ==========================================
+# Node.js / NPM
+# ==========================================
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.yarn-integrity
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# Vite / сборка фронтенда
+# ==========================================
+dist/
+dist-ssr/
+build/
+.vite/
+.cache/
+*.local
+
+# Отчёты тестов и покрытия
+coverage/
+*.lcov
+.nyc_output/
+
+# ==========================================
+# Environment / секреты
+# ==========================================
+# Реальные env-файлы не коммитим, .example/.docker — оставляем
+.env
+.env.*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production
+.env.production.local
+
+# ==========================================
+# Docker
+# ==========================================
+# Локальные оверрайды compose
+docker-compose.override.yml
+docker-compose.*.override.yml
+
+# Тома/данные, если кто-то решит примонтировать локально
+docker/data/
+docker/volumes/
+docker/**/logs/
+docker/**/*.log
+
+# ==========================================
+# Логи
+# ==========================================
+logs/
+*.log
+
+# ==========================================
+# IDE / редакторы
+# ==========================================
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.history/
+
+# ==========================================
+# OS-специфичные файлы
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# TypeScript / линтеры (если будут подключены)
+# ==========================================
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# ==========================================
+# Прочее
+# ==========================================
+*.bak
+*.tmp
+*.temp
+*.pid
+*.seed
+*.pid.lock

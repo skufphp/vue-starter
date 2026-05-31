@@ -1,0 +1,23 @@
+services:
+  # Nginx, отдающий собранную статику Vite (production-деплой)
+  vue-nginx-spa:
+    build:
+      context: .
+      dockerfile: docker/nginx.Dockerfile
+      target: production
+    image: vue-nginx-spa:latest
+    pull_policy: never
+    container_name: vue-nginx-spa
+    restart: unless-stopped
+    networks:
+      - vue-spa-network
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost/ > /dev/null 2>&1 || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  vue-spa-network:
+    driver: bridge
